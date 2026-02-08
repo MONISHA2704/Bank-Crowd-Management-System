@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Bank Crowd Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>SmartBank CMS</span>
+        </div>
+        <nav>
+            <button onclick="navigateTo('landing')" class="nav-link active" id="nav-landing">Home</button>
+            <button onclick="navigateTo('crowd-status')" class="nav-link" id="nav-crowd">Crowd Status</button>
+            <button onclick="navigateTo('booking')" class="nav-link" id="nav-booking">Book Token</button>
+            <button onclick="navigateTo('staff')" class="nav-link" id="nav-staff">Staff Dashboard</button>
+        </nav>
+        <div class="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Landing Page -->
+        <section id="landing" class="page-section active">
+            <div class="hero">
+                <h1>Smart Banking for a Smarter Future</h1>
+                <p>Monitor real-time crowd status, book tokens from anywhere, and skip the queues at your local branch.</p>
+                <div class="cta-buttons">
+                    <button onclick="navigateTo('booking')" class="btn primary">Get a Token</button>
+                    <button onclick="navigateTo('crowd-status')" class="btn secondary">Check Status</button>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Live Updates</h3>
+                    <p>Real-time tracking of branch occupancy.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Wait Times</h3>
+                    <p>Estimated wait times for all services.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Digital Tokens</h3>
+                    <p>Book your spot before you arrive.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Crowd Status Page -->
+        <section id="crowd-status" class="page-section hidden">
+            <h2 class="section-title">Branch Status</h2>
+            
+            <div class="status-overview">
+                <div class="status-card highlight" id="crowd-level-card">
+                    <h3>Crowd Level</h3>
+                    <div class="level-indicator" id="crowd-level-indicator">
+                        <span id="crowd-level-text">Low</span>
+                    </div>
+                </div>
+                <div class="status-card">
+                    <h3>People Inside</h3>
+                    <p id="total-people" class="big-number">0</p>
+                </div>
+                <div class="status-card">
+                    <h3>Avg. Wait Time</h3>
+                    <p id="avg-wait-time" class="big-number">0 min</p>
+                </div>
+            </div>
+
+            <div class="service-queues">
+                <h3>Service Queues</h3>
+                
+                <div class="queue-item">
+                    <div class="queue-info">
+                        <span><i class="fas fa-money-bill-wave"></i> Deposit</span>
+                        <span id="deposit-count">0 waiting</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="deposit-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="queue-item">
+                    <div class="queue-info">
+                        <span><i class="fas fa-hand-holding-usd"></i> Withdrawal</span>
+                        <span id="withdrawal-count">0 waiting</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="withdrawal-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="queue-item">
+                    <div class="queue-info">
+                        <span><i class="fas fa-file-signature"></i> Loan Inquiry</span>
+                        <span id="loan-count">0 waiting</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="loan-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Token Booking Page -->
+        <section id="booking" class="page-section hidden">
+            <div class="booking-container">
+                <h2 class="section-title">Book Your Token</h2>
+                <form id="booking-form" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" required placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service-type">Service Type</label>
+                        <select id="service-type" required>
+                            <option value="" disabled selected>Select a service</option>
+                            <option value="deposit">Deposit</option>
+                            <option value="withdrawal">Withdrawal</option>
+                            <option value="loan">Loan Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time-slot">Preferred Time</label>
+                        <select id="time-slot" required>
+                            <option value="immediate">Immediate</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn primary block">Generate Token</button>
+                </form>
+
+                <div id="booking-confirmation" class="confirmation-box hidden">
+                    <i class="fas fa-check-circle success-icon"></i>
+                    <h3>Token Booked!</h3>
+                    <p>Your Token Number: <strong id="user-token-number">#000</strong></p>
+                    <p>Estimated Wait: <span id="user-wait-time">0</span> mins</p>
+                    <button onclick="navigateTo('crowd-status')" class="btn secondary small">View Live Status</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Staff Dashboard -->
+        <section id="staff" class="page-section hidden">
+            <h2 class="section-title">Staff Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <h3>Waiting Tokens</h3>
+                    <p id="staff-waiting-count" class="dash-number">0</p>
+                    <small>Across all services</small>
+                </div>
+                
+                <div class="dash-card">
+                    <h3>Avg. Service Time</h3>
+                    <p class="dash-number">5m 30s</p>
+                    <small>Based on today's activity</small>
+                </div>
+
+                <div class="dash-card">
+                    <h3>Total Active</h3>
+                    <p id="staff-active-count" class="dash-number">0</p>
+                    <small>Tokens in progress</small>
+                </div>
+            </div>
+
+            <div class="staff-actions">
+                <div class="action-card">
+                    <h3>Next Customer</h3>
+                    <div class="token-display">
+                        <span class="label">Serving Now:</span>
+                        <span id="current-serving-token" class="token-id">---</span>
+                    </div>
+                    <button onclick="callNextToken()" class="btn primary">
+                        <i class="fas fa-bullhorn"></i> Call Next Token
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Smart Bank CMS. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
